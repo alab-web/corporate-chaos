@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corporate Chaos</title>
+<style>
+:root{--bg1:#2b1055;--bg2:#7597de;--card:#ffffff1c;--tx:#fff;--ac:#ffd23f;--gr:#3ddc97;--pk:#ff5d8f;--sub:#d6d0f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:#150832;--bg2:#2a3f7a}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow:hidden;user-select:none}
+#app{height:100%;display:flex;flex-direction:column;padding:12px 18px;gap:10px}
+header{display:flex;align-items:center;gap:16px}
+#logo{font-size:26px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#ffd23f,#ff5d8f,#6ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+#logo:active{transform:rotate(-3deg) scale(.96)}
+#rk{flex:1;font-size:16px;color:var(--ac);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+.sm{background:var(--card);border:1px solid #fff4;border-radius:10px;padding:6px 12px}.sm:hover{background:#fff3}
+#clk{font-size:22px;cursor:pointer}
+main{flex:1;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:12px;min-height:0}
+.card{background:var(--card);border:1px solid #fff3;border-radius:18px;padding:14px;backdrop-filter:blur(6px);display:flex;flex-direction:column;min-height:0}
+h2{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+#L{align-items:center;text-align:center;gap:6px}
+#m{font-size:46px;font-weight:900;color:var(--gr);text-shadow:0 3px 0 #0004}
+.st{color:var(--sub);font-size:14px}
+#work{width:230px;height:230px;border-radius:50%;border:0;font-size:22px;font-weight:900;color:#3b1a00;background:radial-gradient(circle at 35% 30%,#fff3a3,#ffb703 60%,#fb5607);box-shadow:0 10px 0 #a63a00,0 18px 30px #0006;transition:transform .08s,box-shadow .08s;margin:8px 0;line-height:1.1}
+#work span{display:block;font-size:64px}
+#work:hover{filter:brightness(1.08)}
+#work:active{transform:translateY(8px) scale(.97);box-shadow:0 2px 0 #a63a00,0 6px 12px #0006}
+#task{min-height:44px;font-size:15px;font-style:italic;color:#fff}
+.bar{width:100%;height:14px;background:#0005;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--ac));transition:width .2s}
+#ot{width:100%;padding:10px;border-radius:12px;border:0;font-weight:800;background:linear-gradient(90deg,#ff5d8f,#ff9e00);margin-top:6px}
+#ot:disabled{filter:grayscale(.9) brightness(.7);cursor:not-allowed}
+#bf{height:20px;color:var(--ac);font-weight:700;font-size:14px}
+.sc{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:7px;padding-right:4px}
+.sc::-webkit-scrollbar{width:8px}.sc::-webkit-scrollbar-thumb{background:#fff4;border-radius:4px}
+.it{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:#ffffff14;border:1px solid #fff2;border-radius:12px;padding:8px 10px;cursor:pointer;transition:transform .1s,background .15s}
+.it:hover{background:#ffffff30;transform:translateX(3px)}
+.it.off{opacity:.5}.it.off:hover{transform:none;background:#ffffff14}
+.it h4{margin:0;font-size:15px}.it p{margin:2px 0 0;font-size:12px;color:var(--sub)}
+.ic{font-size:28px;text-align:center}.r{text-align:right;font-size:13px}.r .n{display:block;font-size:20px;font-weight:900;color:var(--ac)}.c{color:var(--gr);font-weight:700}
+.it.lk h4{filter:blur(5px)}.it.lk p{visibility:hidden}
+.it.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.06);background:#3ddc9755}}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs .sm.on{background:var(--ac);color:#2b1055;font-weight:800}
+.lock{opacity:.6;text-align:center;padding:30px 10px}
+.ach{opacity:.4;filter:grayscale(1)}.ach.on{opacity:1;filter:none;background:#ffd23f33}
+.fl{position:fixed;pointer-events:none;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 #000a;animation:fl .9s ease-out forwards;z-index:50}
+.fl.cr{color:var(--ac);font-size:34px}
+@keyframes fl{to{transform:translateY(-90px) scale(1.2);opacity:0}}
+#ts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:60;pointer-events:none}
+.ts{background:#1b0b3acc;border:2px solid var(--ac);padding:10px 14px;border-radius:12px;max-width:340px;font-size:14px;animation:in .3s,out .4s 3.2s forwards}
+.ts.big{font-size:20px;border-color:var(--pk);text-align:center}
+@keyframes in{from{transform:translateX(120%)}}@keyframes out{to{opacity:0;transform:translateY(20px)}}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:70}
+#ov .bx{background:linear-gradient(135deg,#4b2a99,#c9368a);border:3px solid var(--ac);border-radius:20px;padding:26px;width:min(520px,90%);text-align:center;animation:bx .35s}
+@keyframes bx{from{transform:scale(.5) rotate(-6deg);opacity:0}}
+#ov h3{margin:0 0 10px;color:var(--ac)}#ov p{font-size:17px}
+#ov button{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;border:0;font-weight:800;background:#fff;color:#2b1055}#ov button:hover{background:var(--ac)}
+.cf{position:fixed;width:10px;height:14px;z-index:99;pointer-events:none;animation:cf 1.3s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),calc(var(--y) + 500px)) rotate(var(--r));opacity:0}}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#mug{position:fixed;left:6px;bottom:6px;font-size:14px;opacity:.35;cursor:pointer}#mug:hover{opacity:1}
+#ft{text-align:center;font-size:11px;color:var(--sub)}
+</style></head><body>
+<div id="app">
+<header><div id="logo">🏢 CORPORATE CHAOS</div><div id="rk"></div><span id="clk" title="Time is money">🕘</span><button class="sm" id="rs">Reset</button></header>
+<main>
+<section class="card" id="L">
+<div id="m">$0</div><div class="st" id="ps"></div><div class="st" id="cv"></div>
+<button id="work"><span>🖱️</span>DO WORK</button>
+<div id="task"></div>
+<div class="bar"><i id="pb"></i></div><div class="st" id="pt"></div>
+<div id="bf"></div>
+<button id="ot"></button>
+</section>
+<section class="card"><h2>🤖 Automation <button class="sm" id="q">Buy x1</button></h2><div class="sc" id="gl"></div></section>
+<section class="card"><div class="tabs"><button class="sm on" id="t1">💡 Upgrades</button><button class="sm" id="t2">🏆 Achievements <span id="ac"></span></button></div>
+<div class="sc" id="ul"></div><div class="sc" id="al" style="display:none"></div></section>
+</main>
+<div id="ft">Progress resets when you close or refresh. The office has secrets… poke around.</div>
+</div>
+<div id="ts"></div><div id="ov"></div><span id="mug">☕</span>
+<script>
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0];
+const F=n=>{if(n<1e3)return n<10&&n%1?n.toFixed(1):Math.floor(n)+"";const S=["K","M","B","T","Qa","Qi","Sx","Sp"];let i=-1;while(n>=1e3&&i<7){n/=1e3;i++}return n.toFixed(n<10?2:n<100?1:0)+S[i]};
+// name, desc, base cost, cps, emoji
+const G=[["Intern Army","Unpaid, therefore technically free",15,.3,"🧑‍🎓"],["Coffee Drone","Delivers caffeine and mild panic",100,1.5,"☕"],["Meeting Generator","Meetings that should have been emails, now automated",600,8,"📅"],["Synergy Reactor","Runs on pure buzzwords",3500,40,"⚛️"],["Motivational Poster Printer","“Teamwork: because blame is better shared”",20e3,200,"🖼️"],["Rubber-Duck Legal Dept","Quacks at lawsuits until they leave",120e3,1100,"🦆"],["Hostile Takeover Bot","Politely aggressive, mostly aggressive",800e3,6500,"🤖"],["Moon Office Branch","Zero gravity, zero work-life balance",5e6,40e3,"🌙"],["Time-Travelling Accountant","Bills you yesterday for tomorrow",40e6,260e3,"⏳"],["Black Hole Cubicle Farm","Productivity goes in, never comes out",300e6,1.8e6,"🕳️"],["Alternate-Dimension HR","Resolves complaints before they exist",2.5e9,14e6,"🌌"],["Board of Cosmic Directors","Seven nebulae in tiny suits",25e9,100e6,"👁️"]];
+// name, desc, cost, type(k click, g global, p %cps per click), value, emoji
+const U=[["Ergonomic Mouse","Clicks x2. Your wrist sends thanks",100,"k",2,"🖱️"],["Free Pizza Friday","All income x1.25",1e3,"g",1.25,"🍕"],["Second Monitor","Clicks x2. Now you can ignore two things",500,"k",2,"🖥️"],["Passive-Aggressive Notes","Each click earns +2% of income/s",5e3,"p",.02,"📝"],["Mechanical Keyboard (Loud)","Clicks x2. Coworkers fear you",2500,"k",2,"⌨️"],["Casual Fridays","All income x1.5. Pants optional",8e3,"g",1.5,"👕"],["Standing Desk Treadmill","Clicks x3. Cardio is billable",15e3,"k",3,"🏃"],["Corporate Retreat","All income x1.5. Trust falls included",60e3,"g",1.5,"🏝️"],["Neural Mouse Implant","Clicks x3. HR calls it “a perk”",100e3,"k",3,"🧠"],["Clicks Fuel Empire","Each click earns +5% of income/s",400e3,"p",.05,"💥"],["Mandatory Fun","All income x2. Smile or else",5e5,"g",2,"🎉"],["Click Reactor","Clicks x5. Do not stare directly",2e6,"k",5,"☢️"],["Buzzword Injection","All income x2. Leverage the leverage",5e6,"g",2,"💬"],["Reality Distortion Field","All income x3. Facts are optional",100e6,"g",3,"🌀"],["Click of Destiny","Clicks x10. The stapler chose you",1e9,"k",10,"🪄"]];
+const R=[[0,"Intern","📎"],[300,"Junior Associate","🖇️"],[3e3,"Senior Coffee Strategist","☕"],[3e4,"Middle Manager","📊"],[4e5,"Director of Unnecessary Meetings","📅"],[5e6,"VP of Synergy","🤝"],[8e7,"Chief Buzzword Officer","💬"],[1.5e9,"CEO","👔"],[4e10,"Galactic Overlord","🪐"],[1e12,"Omnipotent Corporate Deity","👑"]];
+const UL=["","Random workplace events begin. Brace yourself.","OVERTIME button unlocked. Sleep is for the weak.","You now own a lanyard with real power.","A corner office appears. It has a corner of its own.","You are now legally a synergy.","Buzzwords obey you.","You have a golden parachute AND a golden jet.","The moon sends a fruit basket.","You are the company. The company is you. Nobody checks."];
+const T=[["Photocopy a photocopy of a photocopy","Fetch coffee for a plant","Label the labels","Pretend to understand Excel","Laminate a sticky note"],["Reply-all to the whole company","Attend a meeting about meetings","Rename Final_v2 to Final_v3_REAL","Align the synergy"],["Optimise latte-to-meeting ratios","Delegate a delegation","Rebrand the stapler","Disrupt the break room"],["Schedule a pre-meeting for the meeting","Take credit for lunch","Circle back on circling back","Create a slide deck about slides"],["Fire the printer (again)","Approve a budget for approving budgets","Deploy 40 buzzwords","Micromanage a macro"],["Leverage a leverage","Monetise eye contact","Merge two departments that don’t exist","Host a webinar for ghosts"],["Trademark the word “the”","Pivot to pivoting","Bill clients for vibes","Acquire a rival’s nap schedule"],["Buy a small country for tax reasons","Rename Tuesday","Sign things dramatically","Fire a volcano"],["Annex the moon’s HR","Sell oxygen subscriptions","Outsource gravity","Invoice the sun"],["Reboot the universe for Q4","Fix reality’s bug backlog","Promote a black hole","Monetise time itself"]];
+// text, options [label, kind, val, msg]  kinds: m money(secs) l lose% b buff x3(secs) x nothing r gamble
+const EV=[["A pigeon has entered the office and demands a performance review.",["Review it favourably","m",90,"The pigeon leaves five stars and a suspicious bonus."],["Review it honestly","l",8,"The pigeon unionised. Legal fees apply."]],
+["The printer is making noises that sound like a prophecy.",["Listen closely","b",30,"It whispered “synergy”. Everyone works 3x faster, terrified."],["Hit it","r",100]],
+["Someone microwaved fish. Again.",["Open all the windows","x",0,"Order restored. The fish has been promoted to Regional Manager."],["Eat the fish","m",120,"You absorbed its ambition."]],
+["HR announces a mandatory trust fall.",["Fall backwards","r",120],["Fake a very important call","m",45,"Nobody questions a person holding a phone."]],
+["Your boss’s boss’s boss’s boss is visiting. He looks like a thundercloud in a tie.",["Look busy","b",40,"You typed so hard the keyboard apologised."],["Hide in the supply closet","l",5,"You emerged with a stapler and fewer funds."]],
+["Free donuts in the break room! They seem… suspiciously sentient.",["Eat one","r",150],["Befriend them","m",60,"They pay you in sprinkles. Sprinkles are legal tender now."]],
+["The elevator music has become self-aware and wants equity.",["Grant 0.01%","l",6,"It immediately demanded a solo album."],["Negotiate","r",100]],
+["The CEO’s cat joined the call and was voted COO.",["Approve the promotion","b",25,"Morale is 3x. The cat is unreachable."],["Veto","m",30,"The cat knocks a mug off your desk in protest. Net positive."]],
+["A mysterious briefcase sits in the lobby, ticking softly.",["Open it","r",200],["Report it to Facilities","m",50,"Facilities replies “Tuesday”. You earn a gold star anyway."]]];
+const A=[["c1","Hello, Work","Click once",()=>s.cl>=1],["c2","Carpal Tunnel Speedrun","Click 100 times",()=>s.cl>=100],["c3","Mouse Whisperer","Click 1,000 times",()=>s.cl>=1e3],["c4","Clicks of Fury","Click 10,000 times",()=>s.cl>=1e4],["g1","Delegator","Buy your first automation",()=>N()>=1],["g2","Middle of Management","Own 25 automations",()=>N()>=25],["g3","Empire of Cubicles","Own 100 automations",()=>N()>=100],["u1","Upgrade Addict","Buy 8 upgrades",()=>Object.keys(s.u).length>=8],["m1","Six Figures-ish","Earn $100K in total",()=>s.t>=1e5],["m2","Millionaire","Earn $1M in total",()=>s.t>=1e6],["m3","Billionaire","Earn $1B in total",()=>s.t>=1e9],["m4","Trillionaire","Earn $1T in total",()=>s.t>=1e12],["r1","Promoted!","Reach Junior Associate",()=>s.r>=1],["r2","Corner Office","Reach Director",()=>s.r>=4],["r3","Supreme Overlord","Reach Galactic Overlord",()=>s.r>=8],["e1","Crisis Magnet","Handle 10 random events",()=>s.ev>=10],["o1","Overtime Is Free","Use Overtime",()=>s.e.ot>0],["x1","Logo Poker","You poked the logo 7 times",()=>s.e.logo>=7,1],["x2","Cheat Code Employee","You entered the ancient code",()=>s.e.k,1],["x3","Caffeine Overdose","You clicked the tiny mug 10 times",()=>s.e.mug>=10,1],["x4","Resignation Letter (Rejected)","You typed a forbidden word",()=>s.e.quit,1],["x5","Clock Watcher","You checked the clock 13 times",()=>s.e.clk>=13,1]];
+const N=()=>s.g.reduce((a,b)=>a+(b||0),0);
+let s=load(),last=Date.now(),q=1,ovOpen=0,rc=0;
+function load(){let d={m:0,t:0,cl:0,g:G.map(_=>0),u:{},a:{},r:0,ev:0,ot:0,cd:0,bf:[1,0],ne:Date.now()+45e3,e:{}};return d}
+const now=()=>Date.now();
+function gm(){let m=1;U.forEach((u,i)=>{if(s.u[i]&&u[3]=="g")m*=u[4]});m*=1+.02*Object.keys(s.a).length;if(s.bf[1]>now())m*=s.bf[0];return m}
+const cps=()=>s.g.reduce((a,n,i)=>a+(n||0)*G[i][3],0)*gm();
+function clickv(){let k=1,p=0;U.forEach((u,i)=>{if(s.u[i]){if(u[3]=="k")k*=u[4];if(u[3]=="p")p+=u[4]}});let v=(1+s.r*2)*k+p*cps();if(s.ot>now())v*=5;return v}
+const A$=sec=>Math.max(20,cps()*sec+clickv()*sec/4);
+const add=v=>{s.m+=v;s.t+=v};
+function toast(t,c){let d=document.createElement("div");d.className="ts "+(c||"");d.textContent=t;$("ts").append(d);setTimeout(()=>d.remove(),3700)}
+function fl(x,y,t,c){let d=document.createElement("div");d.className="fl"+(c?" cr":"");d.textContent=t;d.style.left=x-30+Math.random()*40+"px";d.style.top=y-30+"px";document.body.append(d);setTimeout(()=>d.remove(),900)}
+function conf(n){for(let i=0;i<n;i++){let d=document.createElement("i");d.className="cf";d.style.cssText=`left:50%;top:35%;background:hsl(${Math.random()*360},90%,60%);--x:${(Math.random()-.5)*1000}px;--y:${(Math.random()-.9)*500}px;--r:${Math.random()*720}deg`;document.body.append(d);setTimeout(()=>d.remove(),1400)}}
+// build UI
+const gE=[],uE=[],aE={};
+G.forEach((g,i)=>{let d=document.createElement("div");d.className="it";d.innerHTML=`<b class=ic>${g[4]}</b><div><h4>${g[0]}</h4><p>${g[1]}</p></div><div class=r><span class=n></span><span class=c></span></div>`;d.onclick=()=>buyG(i);$("gl").append(d);gE[i]={d,n:d.querySelector(".n"),c:d.querySelector(".c")}});
+U.forEach((u,i)=>{let d=document.createElement("div");d.className="it";d.innerHTML=`<b class=ic>${u[5]}</b><div><h4>${u[0]}</h4><p>${u[1]}</p></div><div class=r><span class=c></span></div>`;d.onclick=()=>buyU(i);$("ul").append(d);uE[i]={d,c:d.querySelector(".c")}});
+A.forEach(a=>{let d=document.createElement("div");d.className="it ach";d.style.cursor="default";d.innerHTML=`<b class=ic>🏆</b><div><h4></h4><p></p></div><div></div>`;$("al").append(d);aE[a[0]]=d});
+const cost=(i,n)=>Math.ceil(G[i][2]*Math.pow(1.15,s.g[i]||0)*(Math.pow(1.15,n)-1)/.15);
+function buyG(i){let c=cost(i,q);if(s.m<c)return;s.m-=c;s.g[i]=(s.g[i]||0)+q;gE[i].d.classList.remove("pop");void gE[i].d.offsetWidth;gE[i].d.classList.add("pop")}
+function buyU(i){let u=U[i];if(s.u[i]||s.m<u[2])return;s.m-=u[2];s.u[i]=1;toast("💡 "+u[0]+" acquired!")}
+$("q").onclick=()=>{q=q==1?10:1;$("q").textContent="Buy x"+q};
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+function tab(n){$("ul").style.display=n==1?"flex":"none";$("al").style.display=n==2?"flex":"none";$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2)}
+const newTask=()=>$("task").textContent="📝 "+pick(T[s.r]);
+$("work").onclick=e=>{let v=clickv(),cr=Math.random()<.05;if(cr)v*=10;add(v);s.cl++;fl(e.clientX,e.clientY,(cr?"💥 BUZZWORD CRIT! +$":"+$")+F(v),cr);if(cr)conf(12);newTask()};
+$("ot").onclick=()=>{if(s.r<2||now()<s.cd)return;s.ot=now()+1e4;s.cd=now()+45e3;s.e.ot=(s.e.ot||0)+1;toast("🔥 OVERTIME! Clicks x5 for 10s","big")};
+$("rs").onclick=()=>{if(!rc){rc=1;$("rs").textContent="Sure? Click again";setTimeout(()=>{rc=0;$("rs").textContent="Reset"},3e3)}else{location.reload()}};
+// ranks
+function rank(){let r=0;R.forEach((x,i)=>{if(s.t>=x[0])r=i});if(r>s.r){s.r=r;conf(70);toast("🎉 PROMOTED to "+R[r][1]+"!\n"+UL[r],"big");newTask()}}
+// events
+function showEv(){let e=pick(EV),o=$("ov");ovOpen=1;document.body.classList.add("shake");setTimeout(()=>document.body.classList.remove("shake"),450);
+o.innerHTML=`<div class=bx><h3>⚠️ WORKPLACE INCIDENT</h3><p>${e[0]}</p></div>`;o.style.display="flex";let bx=o.firstChild;
+e.slice(1).forEach(op=>{let b=document.createElement("button");b.textContent=op[0];b.onclick=()=>resolve(op,bx);bx.append(b)})}
+function resolve(o,bx){let k=o[1],v=o[2],msg=o[3]||"",a;
+if(k=="m"){a=A$(v);add(a);msg+=` (+$${F(a)})`}
+else if(k=="l"){a=s.m*v/100;s.m-=a;msg+=` (-$${F(a)})`}
+else if(k=="b"){s.bf=[3,now()+v*1e3];msg+=` (income x3 for ${v}s)`}
+else if(k=="r"){if(Math.random()<.5){a=A$(v*2);add(a);msg=`🎉 Jackpot! The universe forgot to audit you. +$${F(a)}`;conf(30)}else{a=s.m*.25;s.m-=a;msg=`💥 Ouch. The universe sent an invoice. -$${F(a)}`}}
+s.ev++;bx.innerHTML=`<h3>Result</h3><p>${msg}</p>`;let b=document.createElement("button");b.textContent="Back to work";b.onclick=()=>{$("ov").style.display="none";ovOpen=0;s.ne=now()+(30+Math.random()*50)*1e3};bx.append(b)}
+// easter eggs
+const egg=k=>s.e[k]=(s.e[k]||0)+1,bonus=(t,sec)=>{let a=A$(sec);add(a);toast(t+" +$"+F(a));conf(25)};
+$("logo").onclick=()=>{egg("logo");if(s.e.logo==7)bonus("🏢 The logo giggles uncontrollably.",300)};
+$("clk").onclick=()=>{egg("clk");if(s.e.clk==13)bonus("🕛 Unlucky overtime, but paid for once!",400)};
+$("mug").onclick=()=>{egg("mug");if(s.e.mug==10)bonus("☕ You can hear colours now.",300)};
+const KC=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let kp=[],tb="";
+addEventListener("keydown",e=>{kp.push(e.key);kp=kp.slice(-10);if(kp.join()==KC.join()&&!s.e.k){s.e.k=1;s.bf=[5,now()+3e4];toast("🎮 CHEAT CODE! Income x5 for 30s. HR was not notified.","big");conf(60)}
+if(e.key.length==1){tb=(tb+e.key.toLowerCase()).slice(-5);if(tb=="iquit"&&!s.e.quit){s.e.quit=1;bonus("📨 Resignation rejected. You’ve been promoted to the same job.",600)}}
+if(e.code=="Space"&&!ovOpen){e.preventDefault();$("work").click()}});
+// UI refresh
+function ui(){let n=now(),c=cps(),r=R[s.r],nx=R[s.r+1];
+$("m").textContent="$"+F(s.m);$("ps").textContent="💰 $"+F(c)+" per second";$("cv").textContent="🖱️ $"+F(clickv())+" per click";
+$("rk").textContent=r[2]+" "+r[1];$("ac").textContent=Object.keys(s.a).length+"/"+A.length;
+if(nx){$("pb").style.width=Math.min(100,(s.t-r[0])/(nx[0]-r[0])*100)+"%";$("pt").textContent="Next promotion: "+nx[1]+" at $"+F(nx[0])+" lifetime"}else{$("pb").style.width="100%";$("pt").textContent="Maximum power achieved. Nobody can fire you. Not even you."}
+G.forEach((g,i)=>{let e=gE[i],cc=cost(i,q);e.c.textContent="$"+F(cc);e.n.textContent=s.g[i]||0;e.d.classList.toggle("off",s.m<cc);e.d.classList.toggle("lk",s.t<g[2]/2&&!s.g[i])});
+U.forEach((u,i)=>{let e=uE[i];e.d.style.display=s.u[i]?"none":"";e.c.textContent="$"+F(u[2]);e.d.classList.toggle("off",s.m<u[2]);e.d.classList.toggle("lk",s.t<u[2]/3)});
+let ob=$("ot");if(s.r<2){ob.disabled=1;ob.textContent="🔒 Overtime (Senior Coffee Strategist)"}else if(s.ot>n){ob.disabled=1;ob.textContent="🔥 OVERTIME x5: "+Math.ceil((s.ot-n)/1e3)+"s"}else if(s.cd>n){ob.disabled=1;ob.textContent="😴 Recovering… "+Math.ceil((s.cd-n)/1e3)+"s"}else{ob.disabled=0;ob.textContent="🔥 OVERTIME! (clicks x5 for 10s)"}
+$("bf").textContent=s.bf[1]>n?`✨ Income x${s.bf[0]} for ${Math.ceil((s.bf[1]-n)/1e3)}s`:""}
+function ach(){A.forEach(a=>{let e=aE[a[0]],on=s.a[a[0]];if(!on&&a[3]()){s.a[a[0]]=on=1;toast("🏆 Achievement: "+a[1]+" (+2% income)");conf(15)}e.classList.toggle("on",!!on);e.querySelector("h4").textContent=on||!a[4]?a[1]:"???";e.querySelector("p").textContent=on||!a[4]?a[2]:"A hidden secret…"})}
+function tick(){let n=now(),dt=Math.min((n-last)/1e3,5);last=n;add(cps()*dt);rank();if(s.r>=1&&!ovOpen&&n>s.ne)showEv();ui()}
+// start
+newTask();ach();ui();setInterval(tick,100);setInterval(ach,1e3);
+</script></body></html>
